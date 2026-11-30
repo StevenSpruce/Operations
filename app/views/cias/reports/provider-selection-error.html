@@ -59,7 +59,7 @@ GOV.UK Prototype Kit
           <div class="govuk-grid-column">
                 <h1 class="govuk-heading-xl" id="cilrHeader">Select a provider to compare ILRs</h1>
                 
-              <p class="govuk-body">
+              <p id=infoid class="govuk-body">
                    Providers will appear in the list once they have successfully submitted two or more ILR files.
               </p>
 </br>
@@ -2157,13 +2157,20 @@ document.addEventListener("DOMContentLoaded", function () {
   
   const params = new URLSearchParams(window.location.search);
   const year = params.get("year");
+  const crossILR = params.get("crossilr");
 
   if (year) {
         var ilrDropdown1 = document.getElementById("cilrHeader");
 
         ilrDropdown1.textContent = "Select a provider for " + year;
   }
+  if (crossILR=="false")
+  { 
   
+    var infomessage = document.getElementById("infoid");
+    infomessage.textContent = "Providers will appear in the list once they have successfully submitted one or more ILR files.."
+    
+  }
 });
 
 function handleBtnClick(btn) {
