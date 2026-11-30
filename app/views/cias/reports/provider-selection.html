@@ -2129,6 +2129,7 @@ Provider selection
   
   const params = new URLSearchParams(window.location.search);
   const year = params.get("year");
+  const crossILR = params.get("crossilr");
 
   if (year) {
         var ilrDropdown1 = document.getElementById("cilrHeader");
@@ -2137,9 +2138,11 @@ Provider selection
   }
 
   if (crossILR=="false")
-  {  
+  { 
+  
     var infomessage = document.getElementById("infoid");
     infomessage.textContent = "Providers will appear in the list once they have successfully submitted one or more ILR files.."
+    
   }
   
 });
