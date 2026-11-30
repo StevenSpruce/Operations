@@ -45,7 +45,7 @@ Provider selection
       
           <div class="govuk-grid-column">
               <h1 class="govuk-heading-xl" id="cilrHeader">Select a provider to compare ILRs</h1>
-              <p class="govuk-body">
+              <p id=infoid class="govuk-body">
                    Providers will appear in the list once they have successfully submitted two or more ILR files.
               </p>
 </br>
@@ -2163,6 +2163,10 @@ try {
         }
         else
         {
+
+          var infomessage = document.getElementById("infoid");
+          infomessage.textContent = "Providers will appear in the list once they have successfully submitted one or more ILR files.."
+
           window.location.href = "/cias/reports/audit-reports-history?ukprn=" + encodeURIComponent(selectedValue) + "&provider=" + encodeURIComponent(provider) + "&year=" + encodeURIComponent(year) + "&generatebtn=false";
         }
       }
