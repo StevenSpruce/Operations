@@ -2135,6 +2135,12 @@ Provider selection
 
         ilrDropdown1.textContent = "Select a provider for " + year;
   }
+
+  if (crossILR=="false")
+  {  
+    var infomessage = document.getElementById("infoid");
+    infomessage.textContent = "Providers will appear in the list once they have successfully submitted one or more ILR files.."
+  }
   
 });
 
@@ -2163,9 +2169,6 @@ try {
         }
         else
         {
-
-          var infomessage = document.getElementById("infoid");
-          infomessage.textContent = "Providers will appear in the list once they have successfully submitted one or more ILR files.."
 
           window.location.href = "/cias/reports/audit-reports-history?ukprn=" + encodeURIComponent(selectedValue) + "&provider=" + encodeURIComponent(provider) + "&year=" + encodeURIComponent(year) + "&generatebtn=false";
         }
