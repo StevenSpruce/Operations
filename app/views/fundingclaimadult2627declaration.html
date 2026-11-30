@@ -1,0 +1,73 @@
+{% extends "layoutsld.html" %}
+
+{% block pageTitle %}
+  Submit learner data
+{% endblock %}
+
+{% block content %}
+<body class="govuk-template__body js-enabled">
+    <main class="govuk-main-wrapper" id="content" role="main">
+        
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+                <a class="govuk-back-link" href="/fundingclaimsubmissions2425">Back</a>
+            </div>
+        </div>
+
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds" style="float: none; margin: 0 auto;">
+
+                <h1 class="govuk-heading-xl">Your declaration</h1>
+                
+                <p class="govuk-body">
+                    We may request further information and evidence relating to your claims that you have manually entered, including your Tailored Learning claim. Grant funding not used for its intended purposes must be excluded from the claim and returned. We will recover funding claimed in error.
+                </p>
+                
+                <p class="govuk-body">
+                    Funding for learner support and learning support is included within your allocation. We will monitor the amount of funding you spend on support costs and may request evidence.
+                </p>
+                
+                <p class="govuk-body">
+                    I certify that this funding claim is complete and accurate, and the funding has been spent in line with the conditions of grant and 2026 to 2027 funding and performance management rules.
+                </p>
+                
+                <ul class="govuk-list govuk-list--bullet">
+                    <li>
+                        <a href="https://www.gov.uk/government/publications/adult-skills-fund-funding-rules/adult-skills-fund-funding-rules-2025-to-2026" class="govuk-link">
+                            Adult skills fund: funding and performance management rules 2026 to 2027
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.gov.uk/government/publications/advanced-learner-loans-funding-and-performance-management-rules/advanced-learner-loans-funding-and-performance-management-rules-2025-to-2026" class="govuk-link">
+                            Advanced learner loans funding and performance management rules: 2026 to 2027
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="govuk-form-group">
+                    <fieldset class="govuk-fieldset">
+                        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                            <div class="govuk-checkboxes__item">
+                                <input class="govuk-checkboxes__input" id="confirmation" name="confirmation" type="checkbox" value="confirmed">
+                                <label class="govuk-label govuk-checkboxes__label" for="confirmation">
+                                    I confirm this data is correct and the grant has been spent in line with the conditions and rules.
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="govuk-button-group">
+                    <a class="govuk-button govuk-button--secondary" id="save" name="save" href="/fundingclaim2627finishlater">
+                        Save and finish later
+                    </a>
+                    <a id="submit" name="submit" class="govuk-button" href="/fundingclaimmidconfirmation2627">
+                        Confirm and Submit
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+{% endblock %}
