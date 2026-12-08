@@ -18,10 +18,10 @@
 </div>
 
 <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full govuk-!-text-align-right govuk-!-padding-top-2">
-        <span class="govuk-body">Niamh Gallagher UKPRN:10033670</span>
-        <a href="#" class="govuk-link govuk-!-margin-left-2">Sign out</a>
-    </div>
+  <div class="govuk-grid-column-full govuk-!-text-align-right govuk-!-padding-top-2">
+    <span class="govuk-body">Niamh Gallagher UKPRN:10033670</span>
+    <a href="#" class="govuk-link govuk-!-margin-left-2">Sign out</a>
+  </div>
 </div>
 
 <a href="javascript:history.back()" class="govuk-back-link">Back</a>
@@ -30,86 +30,178 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <span class="govuk-caption-l">Devolved Authority Allocations</span>
-        <h1 class="govuk-heading-l">Edit allocation details</h1>
+      <span class="govuk-caption-l">Devolved Authority Allocations</span>
+      <h1 class="govuk-heading-l">Edit allocation details</h1>
 
-        <h2 class="govuk-heading-m">Allocation details</h2>
-        
-        <dl class="govuk-summary-list govuk-!-margin-bottom-7">
-            <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">Provider UKPRN</dt>
-                <dd class="govuk-summary-list__value">12345678</dd>
-            </div>
-            <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">Award type</dt>
-                <dd class="govuk-summary-list__value">Grant</dd>
-            </div>
-            <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">Allocation type</dt>
-                <dd class="govuk-summary-list__value">Skills Bootcamps</dd>
-            </div>
-            <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">Allocation start date</dt>
-                <dd class="govuk-summary-list__value">1 April 2024</dd>
-            </div>
-        </dl>
+      <form action="/update-allocation" method="post">
 
-        <h2 class="govuk-heading-m">Update values</h2>
+        <div class="govuk-form-group">
+          <label class="govuk-label govuk-label--s" for="provider-ukprn">
+            Provider UKPRN
+          </label>
+          <input class="govuk-input govuk-input--width-10" id="provider-ukprn" name="providerUkprn" type="text" inputmode="numeric" value="12345678">
+        </div>
 
-        <form action="/update-allocation" method="post">
-            
-            <div class="govuk-form-group">
-                <label class="govuk-label govuk-label--s" for="allocation-value">
-                    Allocation value
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" aria-describedby="award-type-hint">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Award type
+            </legend>
+            <div id="award-type-hint" class="govuk-hint">
+              Select how the funding with this provider was awarded
+            </div>
+            <div class="govuk-radios" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="award-type-grant" name="awardType" type="radio" value="grant" data-aria-controls="conditional-award-type-grant" checked>
+                <label class="govuk-label govuk-radios__label" for="award-type-grant">
+                  Grant
                 </label>
-                <div id="value-hint" class="govuk-hint">
-                    Enter the total amount in pounds.
+              </div>
+              <div class="govuk-radios__conditional" id="conditional-award-type-grant">
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="allocation-reference">
+                    Your allocation reference number
+                  </label>
+                  <input class="govuk-input govuk-input--width-20" id="allocation-reference" name="allocationReference" type="text" spellcheck="false" value="">
                 </div>
-                <div class="govuk-input__wrapper">
-                    <div class="govuk-input__prefix" aria-hidden="true">£</div>
-                    <input class="govuk-input govuk-input--width-10" id="allocation-value" name="allocationValue" type="text" spellcheck="false" value="150,000">
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="award-type-contract" name="awardType" type="radio" value="contract-for-services">
+                <label class="govuk-label govuk-radios__label" for="award-type-contract">
+                  Contract for Services
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Allocation type
+            </legend>
+            <div class="govuk-radios" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="allocation-type-asf" name="allocationType" type="radio" value="adult-skills-fund">
+                <label class="govuk-label govuk-radios__label" for="allocation-type-asf">
+                  Adult Skills Fund
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="allocation-type-fcfj" name="allocationType" type="radio" value="free-courses-for-jobs">
+                <label class="govuk-label govuk-radios__label" for="allocation-type-fcfj">
+                  Free Courses for Jobs
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="allocation-type-bootcamps" name="allocationType" type="radio" value="skills-bootcamps" checked>
+                <label class="govuk-label govuk-radios__label" for="allocation-type-bootcamps">
+                  Skills Bootcamps
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="allocation-type-innovation" name="allocationType" type="radio" value="asf-innovation-fund">
+                <label class="govuk-label govuk-radios__label" for="allocation-type-innovation">
+                  ASF Innovation Fund
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" role="group" aria-describedby="start-date-hint">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Allocation start date
+            </legend>
+            <div id="start-date-hint" class="govuk-hint">
+              For example, 1 4 2024
+            </div>
+            <div class="govuk-date-input" id="start-date">
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="start-date-day">Day</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="start-date-day" name="start-date-day" type="text" inputmode="numeric" value="01">
                 </div>
+              </div>
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="start-date-month">Month</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="start-date-month" name="start-date-month" type="text" inputmode="numeric" value="04">
+                </div>
+              </div>
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="start-date-year">Year</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="start-date-year" name="start-date-year" type="text" inputmode="numeric" value="2024">
+                </div>
+              </div>
             </div>
+          </fieldset>
+        </div>
 
-            <div class="govuk-form-group">
-                <fieldset class="govuk-fieldset" role="group" aria-describedby="end-date-hint">
-                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
-                        Allocation end date
-                    </legend>
-                    <div id="end-date-hint" class="govuk-hint">
-                        For example, 31 3 2025
-                    </div>
-                    <div class="govuk-date-input" id="end-date">
-                        <div class="govuk-date-input__item">
-                            <div class="govuk-form-group">
-                                <label class="govuk-label govuk-date-input__label" for="end-date-day">Day</label>
-                                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="end-date-day" name="end-date-day" type="text" inputmode="numeric" value="31">
-                            </div>
-                        </div>
-                        <div class="govuk-date-input__item">
-                            <div class="govuk-form-group">
-                                <label class="govuk-label govuk-date-input__label" for="end-date-month">Month</label>
-                                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="end-date-month" name="end-date-month" type="text" inputmode="numeric" value="03">
-                            </div>
-                        </div>
-                        <div class="govuk-date-input__item">
-                            <div class="govuk-form-group">
-                                <label class="govuk-label govuk-date-input__label" for="end-date-year">Year</label>
-                                <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="end-date-year" name="end-date-year" type="text" inputmode="numeric" value="2025">
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" role="group" aria-describedby="end-date-hint">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Allocation end date
+            </legend>
+            <div id="end-date-hint" class="govuk-hint">
+              For example, 31 3 2025
             </div>
-
-            <div class="govuk-button-group">
-                <button class="govuk-button" data-module="govuk-button">
-                    Update allocation
-                </button>
-                <a class="govuk-link" href="javascript:history.back()">Cancel</a>
+            <div class="govuk-date-input" id="end-date">
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="end-date-day">Day</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="end-date-day" name="end-date-day" type="text" inputmode="numeric" value="31">
+                </div>
+              </div>
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="end-date-month">Month</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="end-date-month" name="end-date-month" type="text" inputmode="numeric" value="03">
+                </div>
+              </div>
+              <div class="govuk-date-input__item">
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-date-input__label" for="end-date-year">Year</label>
+                  <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="end-date-year" name="end-date-year" type="text" inputmode="numeric" value="2025">
+                </div>
+              </div>
             </div>
+          </fieldset>
+        </div>
 
-        </form>
+        <div class="govuk-form-group">
+          <label class="govuk-label govuk-label--s" for="allocation-value">
+            Allocation value
+          </label>
+          <div id="value-hint" class="govuk-hint">
+            Enter the total amount in pounds.
+          </div>
+          <div class="govuk-input__wrapper">
+            <div class="govuk-input__prefix" aria-hidden="true">£</div>
+            <input class="govuk-input govuk-input--width-10" id="allocation-value" name="allocationValue" type="text" spellcheck="false" aria-describedby="value-hint" value="150,000">
+          </div>
+        </div>
+
+        <div class="govuk-form-group">
+          <label class="govuk-label govuk-label--s" for="allocation-notes">
+            Notes (optional)
+          </label>
+          <div id="allocation-notes-hint" class="govuk-hint">
+            Add any additional details about this allocation
+          </div>
+          <textarea class="govuk-textarea" id="allocation-notes" name="allocationNotes" rows="5" aria-describedby="allocation-notes-hint"></textarea>
+        </div>
+
+        <div class="govuk-button-group">
+          <button class="govuk-button" data-module="govuk-button">
+            Update allocation
+          </button>
+          <a class="govuk-link" href="javascript:history.back()">Cancel</a>
+        </div>
+
+      </form>
 
     </div>
   </div>
