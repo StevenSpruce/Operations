@@ -94,10 +94,10 @@ GOV.UK Prototype Kit
                   <th scope="col" class="govuk-table__header">Allocation end date</th>
                   <th scope="col" class="govuk-table__header" data-sort-type="numeric">Allocation value (£)</th>
                   <th scope="col" class="govuk-table__header">Action</th>
-                  <!-- New Column Header -->
-                  <th scope="col" class="govuk-table__header">Allocation Ended</th>
+                  <th scope="col" class="govuk-table__header">Allocation ended</th>
                   <th scope="col" class="govuk-table__header">On hold</th>
-                  <th scope="col" class="govuk-table__header">No Change</th>
+                  <th scope="col" class="govuk-table__header">No change</th>
+                  <th scope="col" class="govuk-table__header">Added in error</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
@@ -109,7 +109,6 @@ GOV.UK Prototype Kit
                   <td class="govuk-table__cell">31/03/2025</td>
                   <td class="govuk-table__cell">150,000</td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="DevolvedContractTableManage.html">Edit</a></td>
-                  <!-- New Column Cell -->
                   <td class="govuk-table__cell">
                     <div class="govuk-checkboxes">
                       <div class="govuk-checkboxes__item">
@@ -140,6 +139,16 @@ GOV.UK Prototype Kit
                       </div>
                     </div>
                   </td>
+                  <td class="govuk-table__cell">
+                    <div class="govuk-checkboxes">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="added-in-error-12345678" name="added-in-error-12345678" type="checkbox" value="yes">
+                        <label class="govuk-label govuk-checkboxes__label" for="added-in-error-12345678">
+                          <span class="govuk-visually-hidden">Added in error for UKPRN 12345678</span>
+                        </label>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">87654321</td>
@@ -149,7 +158,6 @@ GOV.UK Prototype Kit
                   <td class="govuk-table__cell">31/07/2025</td>
                   <td class="govuk-table__cell">250,000</td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/DevolvedContractEditTable">Edit</a></td>
-                  <!-- New Column Cell -->
                   <td class="govuk-table__cell">
                     <div class="govuk-checkboxes">
                       <div class="govuk-checkboxes__item">
@@ -164,7 +172,7 @@ GOV.UK Prototype Kit
                     <div class="govuk-checkboxes">
                       <div class="govuk-checkboxes__item">
                         <input class="govuk-checkboxes__input" id="on-hold-87654321" name="on-hold-87654321" type="checkbox" value="yes">
-                        <label class="govuk-label govuk-checkboxes__label" for="on-hold-8Test">
+                        <label class="govuk-label govuk-checkboxes__label" for="on-hold-87654321">
                           <span class="govuk-visually-hidden">On hold for UKPRN 87654321</span>
                         </label>
                       </div>
@@ -180,6 +188,16 @@ GOV.UK Prototype Kit
                       </div>
                     </div>
                   </td>
+                  <td class="govuk-table__cell">
+                    <div class="govuk-checkboxes">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="added-in-error-87654321" name="added-in-error-87654321" type="checkbox" value="yes">
+                        <label class="govuk-label govuk-checkboxes__label" for="added-in-error-87654321">
+                          <span class="govuk-visually-hidden">Added in error for UKPRN 87654321</span>
+                        </label>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">19999999</td>
@@ -189,7 +207,6 @@ GOV.UK Prototype Kit
                   <td class="govuk-table__cell">31/08/2025</td>
                   <td class="govuk-table__cell">75,000</td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="#">Edit</a></td>
-                  <!-- New Column Cell -->
                   <td class="govuk-table__cell">
                     <div class="govuk-checkboxes">
                       <div class="govuk-checkboxes__item">
@@ -220,14 +237,24 @@ GOV.UK Prototype Kit
                       </div>
                     </div>
                   </td>
+                  <td class="govuk-table__cell">
+                    <div class="govuk-checkboxes">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="added-in-error-19999999" name="added-in-error-19999999" type="checkbox" value="yes">
+                        <label class="govuk-label govuk-checkboxes__label" for="added-in-error-19999999">
+                          <span class="govuk-visually-hidden">Added in error for UKPRN 19999999</span>
+                        </label>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-<button class="govuk-button" data-module="govuk-button">
-  Confirm
-</button>
+          <button class="govuk-button" data-module="govuk-button">
+            Confirm
+          </button>
         </form>
         
       </div>
@@ -270,4 +297,3 @@ GOV.UK Prototype Kit
   </main>
 </div>
 {% endblock %}
-
