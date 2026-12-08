@@ -173,27 +173,37 @@ GOV.UK Prototype Kit
           </fieldset>
         </div>
         <div class="govuk-form-group">
-            <fieldset class="govuk-fieldset" role="group" aria-describedby="passport-issued-hint">
+          <fieldset class="govuk-fieldset" role="group" aria-describedby="allocation-value-hint">
             <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                <h2 class="govuk-fieldset__heading">
-                  What is the allocation value?
+              <h2 class="govuk-fieldset__heading">
+                What is the allocation value?
               </h2>
-               </legend>
-            <div id="passport-issued-hint" class="govuk-hint">
-              Only include the value allocated within this year 
+            </legend>
+            <div id="allocation-value-hint" class="govuk-hint">
+              Only include the value allocated within this year
             </div>
             <div class="govuk-input__wrapper">
               <div class="govuk-input__prefix" aria-hidden="true">£</div>
               <input class="govuk-input govuk-input--width-5" id="cost" name="cost" type="text" spellcheck="false">
             </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <h2 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--m" for="allocation-notes">
+              Notes (optional)
+            </label>
+          </h2>
+          <div id="allocation-notes-hint" class="govuk-hint">
+            Add any additional details about this allocation
           </div>
+          <textarea class="govuk-textarea" id="allocation-notes" name="allocationNotes" rows="5" aria-describedby="allocation-notes-hint"></textarea>
+        </div>
 
         <a class="govuk-button" href="DevolvedContractsSummary.html">Submit</a>
       </div>
     </div>
   </main>
 </div>
-
- 
-
 {% endblock %}
