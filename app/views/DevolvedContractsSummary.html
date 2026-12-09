@@ -6,8 +6,6 @@ Check your answers - GOV.UK Prototype Kit
 
 {% block content %}
 
-</nav>
-
 <div class="govuk-width-container">
   <a href="javascript:history.back()" class="govuk-back-link">Back</a>
   <main class="govuk-main-wrapper">
@@ -17,6 +15,14 @@ Check your answers - GOV.UK Prototype Kit
         <h1 class="govuk-heading-xl">
           Allocation information overview
         </h1>
+
+        <div class="govuk-warning-text">
+          <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+          <strong class="govuk-warning-text__text">
+            <span class="govuk-visually-hidden">Warning</span>
+            You have uploaded an allocation with similar details. Check this is not a duplicate before submitting.
+          </strong>
+        </div>
 
         <div class="govuk-summary-card govuk-!-margin-bottom-9">
           <div class="govuk-summary-card__title-wrapper">
@@ -75,8 +81,6 @@ Check your answers - GOV.UK Prototype Kit
             </dl>
           </div>
         </div>
-
-        
 
         <div class="govuk-button-group">
           <a href="DevolvedContractSubmitted.html" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
