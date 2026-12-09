@@ -194,6 +194,20 @@
           <textarea class="govuk-textarea" id="allocation-notes" name="allocationNotes" rows="5" aria-describedby="allocation-notes-hint"></textarea>
         </div>
 
+        <div class="govuk-form-group">
+          <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="added-in-error" name="addedInError" type="checkbox" value="yes" aria-describedby="added-in-error-hint">
+              <label class="govuk-label govuk-checkboxes__label" for="added-in-error">
+                Added in error
+              </label>
+              <div id="added-in-error-hint" class="govuk-hint govuk-checkboxes__hint">
+                Select this if the allocation was submitted in error
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="govuk-button-group">
           <button class="govuk-button" data-module="govuk-button">
             Update allocation
