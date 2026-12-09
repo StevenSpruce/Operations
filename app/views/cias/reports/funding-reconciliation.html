@@ -9,83 +9,112 @@ Funding reconciliation
 <style>
 
 .table-container {
-  width: 100%;
-  overflow-x: auto;
-  margin-bottom: 30px;
-  border: 1px solid #b1b4b6;
+    width: 100%;
+    margin-bottom: 30px;
+    border: 1px solid #b1b4b6;
+    overflow-x: hidden;
 }
 
 .funding-reconciliation {
-  width: max-content;
-  min-width: 2200px;
-  border-collapse: collapse;
-  table-layout: auto;
-  font-size: 14px;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
 }
 
 .funding-reconciliation th {
-  background-color: #1d70b8;
-  color: #ffffff;
-  padding: 10px 8px;
-  border: 1px solid #b1b4b6;
-  text-align: right;
-  font-weight: 700;
-  white-space: nowrap;
+    background-color: #1d70b8;
+    color: #ffffff;
+    padding: 6px 4px;
+    border: 1px solid #b1b4b6;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 .funding-reconciliation td {
-  border: 1px solid #b1b4b6;
-  padding: 8px;
-  text-align: right;
-  vertical-align: top;
-  white-space: nowrap;
+    border: 1px solid #b1b4b6;
+    padding: 5px 4px;
+    vertical-align: top;
+    overflow-wrap: break-word;
 }
 
 .funding-reconciliation th:first-child,
 .funding-reconciliation td:first-child {
-  text-align: left;
-  width: 450px;
-  min-width: 450px;
-  max-width: 450px;
-  white-space: normal;
-  word-break: break-word;
+    width: 13%;
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .funding-reconciliation th:not(:first-child),
 .funding-reconciliation td:not(:first-child) {
-  max-width: 100px;
+    width: 6%;
+        text-align: right;
+}
+
+.funding-reconciliation td:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
 }
 
 .section td {
-  background-color: #717171;
-  color: #ffffff;
-  font-weight: 700;
-  text-align: left;
+    background-color: #717171;
+    color: #ffffff;
+    font-weight: 700;
+    /*text-align: left;*/
 }
 
 .alternative-row td {
-  background-color: #E4E4E4;
+    background-color: #E4E4E4;
 }
 
 .balance-row td:first-child,
 .total td,
 .expected-row td {
-  font-weight: 700;
+    font-weight: 700;
 }
 
 .difference td {
-  background-color: #d4351c;
-  color: #ffffff;
-  font-weight: 700;
+    background-color: #d4351c;
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .difference td:first-child {
-  background-color: #ffffff;
-  color: #0b0c0c;
+    background-color: #ffffff;
+    color: #0b0c0c;
 }
 
-.govuk-table__caption {
-  margin-bottom: 15px;
+.govuk-table {
+    margin-bottom: 0;
+}
+
+.govuk-table__header,
+.govuk-table__cell {
+    padding: 5px 4px;
+}
+
+.govuk-width-container {
+    max-width: 63%;
+}
+
+@media (max-width: 1400px) {
+    .funding-reconciliation {
+        font-size: 10px;
+    }
+
+    .funding-reconciliation th {
+        font-size: 10px;
+    }
+}
+
+@media (min-width: 1401px) {
+    .funding-reconciliation {
+        font-size: 12px;
+    }
 }
 
 </style>
@@ -140,6 +169,17 @@ Funding reconciliation
 
         <table class="govuk-table funding-reconciliation">
 
+          <colgroup>
+              <col style="width:14%">
+              <col style="width:7%">
+              <col style="width:6%">
+              <col style="width:6%">
+              <col style="width:6%">
+              <col style="width:6%">
+              <col style="width:6%">
+              <col style="width:6%">
+              <col style="width:6%">
+          </colgroup>
 
           <thead class="govuk-table__head">
             <tr class="govuk-table__row">
