@@ -45,10 +45,6 @@
           <dd class="govuk-summary-list__value">Grant</dd>
         </div>
         <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Allocation type</dt>
-          <dd class="govuk-summary-list__value">Skills Bootcamps</dd>
-        </div>
-        <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Allocation start date</dt>
           <dd class="govuk-summary-list__value">1 April 2024</dd>
         </div>
@@ -57,6 +53,18 @@
       <h2 class="govuk-heading-m">Update values</h2>
 
       <form action="/update-allocation" method="post">
+
+        <div class="govuk-form-group">
+          <label class="govuk-label govuk-label--s" for="allocation-type">
+            Allocation type
+          </label>
+          <select class="govuk-select" id="allocation-type" name="allocationType">
+            <option value="skills-bootcamps" selected>Skills Bootcamps</option>
+            <option value="adult-skills-fund">Adult Skills Fund</option>
+            <option value="free-courses-for-jobs">Free Courses for Jobs</option>
+            <option value="tailored-learning">Tailored Learning</option>
+          </select>
+        </div>
 
         <div class="govuk-form-group">
           <label class="govuk-label govuk-label--s" for="allocation-value">
